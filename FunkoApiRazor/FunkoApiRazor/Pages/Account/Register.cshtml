@@ -1,0 +1,53 @@
+﻿@page
+@model FunkoApiRazor.Pages.Account.Register
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-12 col-md-8 col-lg-5">
+        <div class="card border-0 shadow rounded-4 overflow-hidden">
+            <div class="bg-dark bg-gradient text-white p-4">
+                <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-1 mb-2">
+                    Nueva cuenta
+                </span>
+                <h1 class="h3 fw-bold mb-1">Crear cuenta</h1>
+                <p class="text-white-50 small mb-0">Regístrate para empezar en Funko App</p>
+            </div>
+
+            <div class="card-body p-4">
+                <div asp-validation-summary="All" class="text-danger small mb-3" data-testid="resumen-errores"></div>
+
+                <form method="post" data-testid="formulario-registro">
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="ana@prueba.com" data-testid="email" />
+                        <span asp-validation-for="Input.Email" class="text-danger small" data-testid="error-email"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label fw-semibold"></label>
+                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" data-testid="password" />
+                        <span asp-validation-for="Input.Password" class="text-danger small" data-testid="error-password"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold"></label>
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" data-testid="confirm-password" />
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small" data-testid="error-confirm-password"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-dark btn-lg rounded-pill fw-semibold" data-testid="boton-registro">
+                            Crear cuenta
+                        </button>
+                        <a class="btn btn-outline-secondary rounded-pill" asp-page="/Account/Login" data-testid="enlace-entrar">
+                            Ya tengo cuenta
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

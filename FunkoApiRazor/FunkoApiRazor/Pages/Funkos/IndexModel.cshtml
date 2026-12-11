@@ -1,0 +1,175 @@
+﻿@page
+@model FunkoApiRazor.Pages.Funkos.IndexModel
+
+<div class="bg-dark bg-gradient text-white rounded-4 p-4 p-md-5 mb-4 shadow-lg">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-2 mb-2">
+                Colección Oficial
+            </span>
+            <h1 class="display-5 fw-bold mb-1">Funko App</h1>
+            <p class="text-white-50 mb-0">Explora, filtra y gestiona tu catálogo de figuras</p>
+        </div>
+        @if (User.IsInRole("ADMIN")) {
+            <a asp-page="/Funkos/Crear" class="btn btn-warning btn-lg fw-bold rounded-pill px-4 shadow">
+                + Nuevo Funko
+            </a>
+        }
+    </div>
+</div>
+
+@if (TempData["Exito"] is string exito) {
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+        @exito
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (TempData["Error"] is string error) {
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+        @error
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<div class="card border-0 shadow rounded-4 mb-4">
+    <div class="card-body p-4 bg-body-tertiary rounded-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label asp-for="Filter.Nombre" class="form-label small text-uppercase fw-bold text-muted">
+                    Buscar figura
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </span>
+                    <input asp-for="Filter.Nombre" class="form-control border-start-0" placeholder="Nombre del funko..." />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Filter.CategoriaId" class="form-label small text-uppercase fw-bold text-muted">
+                    Categoría
+                </label>
+                <select asp-for="Filter.CategoriaId" class="form-select" onchange="this.form.submit()">
+                    <option value="">-- Todas --</option>
+                    @foreach (var c in Model.CategoriaResponses.Items) {
+                        <option value="@c.Id">@c.Nombre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Filter.ProveedorId" class="form-label small text-uppercase fw-bold text-muted">
+                    Proveedor
+                </label>
+                <select asp-for="Filter.ProveedorId" class="form-select" onchange="this.form.submit()">
+                    <option value="">-- Todos --</option>
+                    @foreach (var p in Model.ProveedorRequests) {
+                        <option value="@p.Id">@p.Nombre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-dark rounded-pill w-100 fw-semibold">Filtrar</button>
+                <a asp-page="/Funkos/IndexModel" class="btn btn-outline-secondary rounded-pill w-100">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var f in Model.Funkos.Items) {
+        <div class="col">
+            <div class="card h-100 border-0 shadow rounded-4 overflow-hidden">
+                <div class="bg-light bg-gradient p-4 text-center position-relative">
+                    <span class="position-absolute top-0 start-0 m-3 badge rounded-pill text-bg-dark">
+                        #@f.Id
+                    </span>
+                    <span class="position-absolute top-0 end-0 m-3 badge rounded-pill text-bg-light border shadow-sm">
+                        Stock: @f.Stock
+                    </span>
+
+                    @if (!string.IsNullOrEmpty(f.Imagen)) {
+                        <img src="@f.Imagen" alt="@f.Name" height="200" class="object-fit-contain rounded-3" />
+                    } else {
+                        <img src="/uploads/funkos/placeholder.png" alt="@f.Name" height="200" class="object-fit-contain rounded-3" />
+                    }
+                </div>
+
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="mb-2">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-1">
+                            @f.Categoria
+                        </span>
+                    </div>
+
+                    <h2 class="h4 fw-bold card-title mb-1">@f.Name</h2>
+                    <p class="fs-3 fw-bold text-success mb-3">@f.Precio.ToString("0.00") €</p>
+
+                    <div class="mt-auto bg-body-tertiary rounded-3 p-2 small text-muted">
+                        <div class="text-truncate"><strong>Cat ID:</strong> @f.CategoriaId</div>
+                        <div class="text-truncate"><strong>Prov ID:</strong> @f.ProveedorId</div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white border-0 px-4 pb-4 pt-0 d-flex flex-column gap-2">
+                    <form asp-page="/Carrito/CarritoCompra" asp-page-handler="AddLinea" asp-route-id="@f.Id" method="post">
+                        <button type="submit"
+                                class="btn btn-dark fw-semibold rounded-pill w-100"
+                                disabled="@(f.Stock <= 0)"
+                                data-testid="boton-anadir-carrito-@f.Id">
+                            @(f.Stock > 0 ? "Añadir al carrito" : "Sin stock")
+                        </button>
+                    </form>
+
+                    @if (User.IsInRole("ADMIN")) {
+                        <div class="d-flex gap-2">
+                            <a asp-page="/Funkos/Edit" asp-route-id="@f.Id" class="btn btn-outline-primary fw-semibold rounded-pill w-50">
+                                Editar
+                            </a>
+                            <button type="button"
+                                    class="btn btn-outline-danger fw-semibold rounded-pill w-50"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalEliminar-@f.Id"
+                                    data-testid="boton-eliminar">
+                                Eliminar
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @if (User.IsInRole("ADMIN")) {
+                <div class="modal fade" id="modalEliminar-@f.Id" tabindex="-1" aria-labelledby="modalEliminarLabel-@f.Id" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+                            <div class="modal-header bg-danger bg-gradient text-white border-0">
+                                <h2 class="modal-title fs-5 fw-bold" id="modalEliminarLabel-@f.Id">Confirmar eliminación</h2>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body p-4">
+                                <p class="mb-0">
+                                    ¿Seguro que quieres eliminar <strong>@f.Name</strong>? Esta acción no se puede deshacer.
+                                </p>
+                            </div>
+                            <div class="modal-footer border-0 bg-body-tertiary px-4 py-3">
+                                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+                                    Cancelar
+                                </button>
+                                <form asp-page="/Funkos/IndexModel" asp-page-handler="Eliminar" asp-route-id="@f.Id" method="post" class="m-0">
+                                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold" data-testid="confirmar-eliminar-@f.Id">
+                                        Sí, eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    
+</div>

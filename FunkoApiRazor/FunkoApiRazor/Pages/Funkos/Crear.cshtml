@@ -1,0 +1,126 @@
+﻿@page
+@model FunkoApiRazor.Pages.Funkos.Crear
+
+@{
+    ViewData["Title"] = "Crear Funko";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+
+        <div class="bg-dark bg-gradient text-white rounded-4 p-4 mb-4 shadow">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-2 mb-2">
+                        Nuevo Registro
+                    </span>
+                    <h1 class="h2 fw-bold mb-1">Crear Funko</h1>
+                    <p class="text-white-50 mb-0">Añade una nueva figura a tu catálogo</p>
+                </div>
+                <a asp-page="/Funkos/IndexModel" class="btn btn-outline-light rounded-pill px-3">
+                    Volver
+                </a>
+            </div>
+        </div>
+
+        @if (TempData["Exito"] is string exito) {
+            <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+                @exito
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+        @if (TempData["Error"] is string error) {
+            <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+                @error
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 border-0 shadow-sm" role="alert"></div>
+
+        <div class="card border-0 shadow rounded-4">
+            <div class="card-body p-4 p-md-5 bg-body-tertiary rounded-4">
+                <form method="post" enctype="multipart/form-data" class="row g-3">
+                    <input type="hidden" asp-for="Funko.Imagen" value="/uploads/funkos/placeholder.png" />
+
+                    <div class="col-12">
+                        <label asp-for="Funko.Name" class="form-label small text-uppercase fw-bold text-muted">
+                            Nombre del Funko
+                        </label>
+                        <input asp-for="Funko.Name" class="form-control form-control-lg" placeholder="Ej: Goku Super Saiyan" />
+                        <span asp-validation-for="Funko.Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Funko.Precio" class="form-label small text-uppercase fw-bold text-muted">
+                            Precio
+                        </label>
+                        <div class="input-group">
+                            <input asp-for="Funko.Precio" class="form-control" placeholder="14.99" />
+                            <span class="input-group-text bg-white fw-semibold">€</span>
+                        </div>
+                        <span asp-validation-for="Funko.Precio" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Funko.Stock" class="form-label small text-uppercase fw-bold text-muted">
+                            Stock disponible
+                        </label>
+                        <div class="input-group">
+                            <input asp-for="Funko.Stock" class="form-control" placeholder="10" />
+                            <span class="input-group-text bg-white text-muted">uds</span>
+                        </div>
+                        <span asp-validation-for="Funko.Stock" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Funko.CategoriaId" class="form-label small text-uppercase fw-bold text-muted">
+                            Categoría
+                        </label>
+                        <select asp-for="Funko.CategoriaId" class="form-select">
+                            <option value="">-- Selecciona una --</option>
+                            @foreach (var c in Model.CategoriaResponses.Items) {
+                                <option value="@c.Id">@c.Nombre</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Funko.CategoriaId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Funko.ProveedorId" class="form-label small text-uppercase fw-bold text-muted">
+                            Proveedor
+                        </label>
+                        <select asp-for="Funko.ProveedorId" class="form-select">
+                            <option value="">-- Selecciona uno --</option>
+                            @foreach (var c in Model.ProveedorResponse) {
+                                <option value="@c.Id">@c.Nombre</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Funko.ProveedorId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="bg-white border rounded-3 p-3">
+                            <label asp-for="ArchivoImagen" class="form-label small text-uppercase fw-bold text-muted">
+                                Imagen de la figura (opcional)
+                            </label>
+                            <input asp-for="ArchivoImagen" type="file" accept=".jpg,.jpeg,.png,.gif" class="form-control" />
+                            <div class="form-text">Formatos permitidos: JPG, PNG o GIF. Si la dejas vacía se usará la imagen por defecto.</div>
+                            <span asp-validation-for="ArchivoImagen" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 d-flex flex-wrap gap-2 pt-3">
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold rounded-pill px-4 shadow-sm">
+                            Crear Funko
+                        </button>
+                        <a asp-page="/Funkos/IndexModel" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

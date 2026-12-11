@@ -1,0 +1,101 @@
+﻿@page
+@model FunkoApiRazor.Pages.Account.MiCuenta
+
+@{
+    ViewData["Title"] = "Mi cuenta";
+}
+
+<div class="row justify-content-center py-3">
+    <div class="col-12 col-lg-9">
+        <div class="bg-dark bg-gradient text-white rounded-4 p-4 mb-4 shadow">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-1 mb-2">
+                        Perfil y seguridad
+                    </span>
+                    <h1 class="h2 fw-bold mb-1">Mi cuenta</h1>
+                    <p class="text-white-50 mb-0" data-testid="correo-conectado">
+                        @* El correo no se guarda en la vista: lo devuelve la cookie de identidad que montó
+                           Identity al entrar, con la claim ClaimTypes.Name. *@
+                        Conectado como <strong class="text-white">@User.Identity?.Name</strong>
+                        @if (User.IsInRole("ADMIN")) {
+                            <span class="badge rounded-pill text-bg-warning text-dark ms-2">ADMIN</span>
+                        } else {
+                            <span class="badge rounded-pill text-bg-secondary ms-2">USER</span>
+                        }
+                    </p>
+                </div>
+
+                @* Salir es un POST con token antifalsificación porque borra la cookie de identidad. *@
+                <form method="post" asp-page="/Account/SignOut" class="m-0">
+                    <button type="submit" class="btn btn-outline-danger rounded-pill px-4 fw-semibold" data-testid="boton-salir">
+                        Salir de la cuenta
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        @if (TempData["Exito"] is string exito)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert" data-testid="mensaje-exito">
+                @exito
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert" data-testid="mensaje-error">
+                @error
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
+        <div class="card border-0 shadow rounded-4 mb-4">
+            <div class="card-body p-4">
+                <h2 class="h4 fw-bold mb-1">Cambiar contraseña</h2>
+                <p class="text-muted small mb-4">
+                    Usa al menos 8 caracteres con mayúsculas, minúsculas, números y un símbolo.
+                </p>
+
+                <form method="post" data-testid="form-cambiar-clave">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.OldPassword" class="form-label fw-semibold">Contraseña actual</label>
+                        <input asp-for="Input.OldPassword" class="form-control" autocomplete="current-password" data-testid="old-password" />
+                        <span asp-validation-for="Input.OldPassword" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Input.NewPassword" class="form-label fw-semibold">Nueva contraseña</label>
+                            <input asp-for="Input.NewPassword" class="form-control" autocomplete="new-password" data-testid="new-password" />
+                            <span asp-validation-for="Input.NewPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold">Confirmar nueva contraseña</label>
+                            <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" data-testid="confirm-password" />
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <button type="submit" class="btn btn-dark rounded-pill px-4 fw-semibold" data-testid="boton-cambiar-clave">
+                            Actualizar contraseña
+                        </button>
+                        <a asp-page="/Funkos/IndexModel" class="btn btn-outline-secondary rounded-pill px-4">
+                            Volver al catálogo
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

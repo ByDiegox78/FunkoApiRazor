@@ -1,0 +1,54 @@
+﻿@page
+@model FunkoApiRazor.Pages.Account.Login
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-12 col-md-8 col-lg-5">
+        <div class="card border-0 shadow rounded-4 overflow-hidden">
+            <div class="bg-dark bg-gradient text-white p-4">
+                <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-1 mb-2">
+                    Acceso
+                </span>
+                <h1 class="h3 fw-bold mb-1">Iniciar sesión</h1>
+                <p class="text-white-50 small mb-0">Accede a tu cuenta de Funko App</p>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="post" data-testid="acceso">
+                    <input type="hidden" asp-for="Input.ReturnUrl" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="text@texto.com" data-testid="email" />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label fw-semibold"></label>
+                        <input type="password" asp-for="Input.Password" class="form-control" autocomplete="current-password" data-testid="password" />
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input asp-for="Input.RememberMe" class="form-check-input" data-testid="rememberme" />
+                        <label asp-for="Input.RememberMe" class="form-check-label"></label>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-dark btn-lg rounded-pill fw-semibold" data-testid="boton-entrar">
+                            Entrar
+                        </button>
+                        <a class="btn btn-outline-secondary rounded-pill" asp-page="/Account/Register">
+                            Crear Cuenta
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

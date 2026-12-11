@@ -1,0 +1,46 @@
+﻿@page
+@model FunkoApiRazor.Pages.Funkos.Categorias
+
+<div class="bg-dark bg-gradient text-white rounded-4 p-4 p-md-5 mb-4 shadow-lg border-bottom border-warning border-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-2 mb-2">
+                Colecciones · @Model.CategoriaResponses.TotalCount temáticas
+            </span>
+            <h1 class="display-5 fw-bold mb-1">Categorías</h1>
+            <p class="text-white-50 mb-0">Elige una colección para ver todos sus Funkos</p>
+        </div>
+        <a asp-page="/Funkos/IndexModel" class="btn btn-warning btn-lg fw-bold rounded-pill px-4 shadow">
+            Ver todo el catálogo
+        </a>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var f in Model.CategoriaResponses.Items) {
+        <div class="col">
+            <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+                <div class="bg-primary bg-gradient text-white p-4 position-relative border-bottom border-warning border-4 text-center">
+                    <span class="position-absolute top-0 start-0 m-3 badge rounded-pill text-bg-dark px-3 py-2 shadow-sm">
+                        #@f.Id
+                    </span>
+                    <span class="position-absolute top-0 end-0 m-3 badge rounded-pill text-bg-warning fw-bold px-3 py-2 shadow-sm">
+                        POP!
+                    </span>
+
+                    <div class="d-inline-flex align-items-center justify-content-center bg-white bg-opacity-25 rounded-4 p-3 mt-4 mb-3 shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z"/>
+                        </svg>
+                    </div>
+
+                    <h2 class="h3 fw-bold text-white mb-0">@f.Nombre</h2>
+                </div>
+
+                <div class="card-body p-4 d-flex flex-column">
+                    <p class="text-secondary fs-6 mb-4">@f.Descripcion</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

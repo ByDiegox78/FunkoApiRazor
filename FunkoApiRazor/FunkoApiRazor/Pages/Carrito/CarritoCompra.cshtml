@@ -1,0 +1,107 @@
+﻿@page
+@model FunkoApiRazor.Pages.Carrito.CarritoCompra
+
+@{
+    ViewData["Title"] = "Carrito de Compra";
+    var unidades = Model.Lineas.Sum(l => l.cantidad);
+    var total = Model.Lineas.Sum(l => l.GetPrice);
+}
+
+<div class="bg-dark bg-gradient text-white rounded-4 p-4 p-md-5 mb-4 shadow">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-1 mb-2">
+                Tu pedido
+            </span>
+            <h1 class="display-6 fw-bold mb-1">Tu carrito</h1>
+            <p class="text-white-50 mb-0">
+                @(unidades == 0 ? "Aún no tienes figuras seleccionadas" : unidades == 1 ? "1 unidad en tu cesta" : $"{unidades} unidades en tu cesta")
+            </p>
+        </div>
+        <a class="btn btn-outline-light rounded-pill px-4 fw-semibold" asp-page="/Funkos/IndexModel">
+            Seguir comprando
+        </a>
+    </div>
+</div>
+
+@if (TempData["Exito"] is string exito) {
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert" data-testid="mensaje-exito">
+        @exito
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+@if (TempData["Error"] is string error) {
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert" data-testid="mensaje-error">
+        @error
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (Model.Lineas.Count == 0) {
+    <div class="card border-0 shadow rounded-4">
+        <div class="card-body p-5 text-center">
+            <p class="fs-5 text-muted mb-3" data-testid="carrito-vacio">Tu carrito está vacío</p>
+            <a class="btn btn-dark rounded-pill px-4 fw-semibold" asp-page="/Funkos/IndexModel">
+                Volver al catálogo
+            </a>
+        </div>
+    </div>
+} else {
+    <div class="card border-0 shadow rounded-4 overflow-hidden mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" data-testid="tabla-carrito">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Funko</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var linea in Model.Lineas) {
+                        <tr data-testid="linea-carrito">
+                            <td class="ps-4 fw-semibold">@linea.name</td>
+                            @* El precio es el de cuando se añadió, no el del catálogo de hoy. *@
+                            <td class="text-muted">@linea.price.ToString("N2") €</td>
+                            <td>
+                                <span class="badge rounded-pill text-bg-dark px-3 py-2">@linea.cantidad</span>
+                            </td>
+                            <td class="fw-bold text-success">@linea.GetPrice.ToString("N2") €</td>
+                            <td class="text-end pe-4">
+                                <form asp-page="/Carrito/CarritoCompra" asp-page-handler="Quitar"
+                                      asp-route-id="@linea.funkoId" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-semibold" data-testid="quitar-@linea.funkoId">
+                                        Quitar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-body-tertiary border-0 p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div data-testid="total-carrito">
+                <span class="text-muted small text-uppercase fw-bold d-block">Total del pedido</span>
+                <span class="fs-3 fw-bold text-success">@total.ToString("N2") €</span>
+                <span class="text-muted ms-2">
+                    (@(unidades == 1 ? "1 unidad" : $"{unidades} unidades"))
+                </span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <form asp-page="/Carrito/CarritoCompra" asp-page-handler="Vaciar" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger rounded-pill px-4 fw-semibold" data-testid="boton-vaciar">
+                        Vaciar carrito
+                    </button>
+                </form>
+                <a class="btn btn-dark rounded-pill px-4 fw-semibold" asp-page="/Funkos/IndexModel">
+                    Seguir comprando
+                </a>
+            </div>
+        </div>
+    </div>
+}
