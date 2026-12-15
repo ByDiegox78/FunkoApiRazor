@@ -1,18 +1,22 @@
 ﻿@page
 @model FunkoApiRazor.Pages.Funkos.IndexModel
 
+@{
+    ViewData["Title"] = Localizador["Catálogo"].Value;
+}
+
 <div class="bg-dark bg-gradient text-white rounded-4 p-4 p-md-5 mb-4 shadow-lg">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
             <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-2 mb-2">
-                Colección Oficial
+                @Localizador["Colección Oficial"]
             </span>
             <h1 class="display-5 fw-bold mb-1">Funko App</h1>
-            <p class="text-white-50 mb-0">Explora, filtra y gestiona tu catálogo de figuras</p>
+            <p class="text-white-50 mb-0">@Localizador["Explora, filtra y gestiona tu catálogo de figuras"]</p>
         </div>
         @if (User.IsInRole("ADMIN")) {
             <a asp-page="/Funkos/Crear" class="btn btn-warning btn-lg fw-bold rounded-pill px-4 shadow">
-                + Nuevo Funko
+                @Localizador["+ Nuevo Funko"]
             </a>
         }
     </div>
@@ -21,13 +25,13 @@
 @if (TempData["Exito"] is string exito) {
     <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
         @exito
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizador["Cerrar"]"></button>
     </div>
 }
 @if (TempData["Error"] is string error) {
     <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
         @error
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizador["Cerrar"]"></button>
     </div>
 }
 
@@ -36,7 +40,7 @@
         <form method="get" class="row g-3 align-items-end">
             <div class="col-md-4">
                 <label asp-for="Filter.Nombre" class="form-label small text-uppercase fw-bold text-muted">
-                    Buscar figura
+                    @Localizador["Buscar figura"]
                 </label>
                 <div class="input-group">
                     <span class="input-group-text bg-white border-end-0 text-muted">
@@ -44,16 +48,16 @@
                             <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                         </svg>
                     </span>
-                    <input asp-for="Filter.Nombre" class="form-control border-start-0" placeholder="Nombre del funko..." />
+                    <input asp-for="Filter.Nombre" class="form-control border-start-0" placeholder="@Localizador["Nombre del funko..."]" />
                 </div>
             </div>
 
             <div class="col-md-3">
                 <label asp-for="Filter.CategoriaId" class="form-label small text-uppercase fw-bold text-muted">
-                    Categoría
+                    @Localizador["Categoría"]
                 </label>
                 <select asp-for="Filter.CategoriaId" class="form-select" onchange="this.form.submit()">
-                    <option value="">-- Todas --</option>
+                    <option value="">@Localizador["-- Todas --"]</option>
                     @foreach (var c in Model.CategoriaResponses.Items) {
                         <option value="@c.Id">@c.Nombre</option>
                     }
@@ -62,10 +66,10 @@
 
             <div class="col-md-3">
                 <label asp-for="Filter.ProveedorId" class="form-label small text-uppercase fw-bold text-muted">
-                    Proveedor
+                    @Localizador["Proveedor"]
                 </label>
                 <select asp-for="Filter.ProveedorId" class="form-select" onchange="this.form.submit()">
-                    <option value="">-- Todos --</option>
+                    <option value="">@Localizador["-- Todos --"]</option>
                     @foreach (var p in Model.ProveedorRequests) {
                         <option value="@p.Id">@p.Nombre</option>
                     }
@@ -73,8 +77,8 @@
             </div>
 
             <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-dark rounded-pill w-100 fw-semibold">Filtrar</button>
-                <a asp-page="/Funkos/IndexModel" class="btn btn-outline-secondary rounded-pill w-100">Limpiar</a>
+                <button type="submit" class="btn btn-dark rounded-pill w-100 fw-semibold">@Localizador["Filtrar"]</button>
+                <a asp-page="/Funkos/IndexModel" class="btn btn-outline-secondary rounded-pill w-100">@Localizador["Limpiar"]</a>
             </div>
         </form>
     </div>
@@ -89,7 +93,7 @@
                         #@f.Id
                     </span>
                     <span class="position-absolute top-0 end-0 m-3 badge rounded-pill text-bg-light border shadow-sm">
-                        Stock: @f.Stock
+                        @Localizador["Stock: {0}", f.Stock]
                     </span>
 
                     @if (!string.IsNullOrEmpty(f.Imagen)) {
@@ -107,11 +111,11 @@
                     </div>
 
                     <h2 class="h4 fw-bold card-title mb-1">@f.Name</h2>
-                    <p class="fs-3 fw-bold text-success mb-3">@f.Precio.ToString("0.00") €</p>
+                    <p class="fs-3 fw-bold text-success mb-3">@f.Precio.ToString("C", CultureInfo.CurrentCulture)</p>
 
                     <div class="mt-auto bg-body-tertiary rounded-3 p-2 small text-muted">
-                        <div class="text-truncate"><strong>Cat ID:</strong> @f.CategoriaId</div>
-                        <div class="text-truncate"><strong>Prov ID:</strong> @f.ProveedorId</div>
+                        <div class="text-truncate"><strong>@Localizador["Cat ID:"]</strong> @f.CategoriaId</div>
+                        <div class="text-truncate"><strong>@Localizador["Prov ID:"]</strong> @f.ProveedorId</div>
                     </div>
                 </div>
 
@@ -121,21 +125,21 @@
                                 class="btn btn-dark fw-semibold rounded-pill w-100"
                                 disabled="@(f.Stock <= 0)"
                                 data-testid="boton-anadir-carrito-@f.Id">
-                            @(f.Stock > 0 ? "Añadir al carrito" : "Sin stock")
+                            @(f.Stock > 0 ? Localizador["Añadir al carrito"] : Localizador["Sin stock"])
                         </button>
                     </form>
 
                     @if (User.IsInRole("ADMIN")) {
                         <div class="d-flex gap-2">
                             <a asp-page="/Funkos/Edit" asp-route-id="@f.Id" class="btn btn-outline-primary fw-semibold rounded-pill w-50">
-                                Editar
+                                @Localizador["Editar"]
                             </a>
                             <button type="button"
                                     class="btn btn-outline-danger fw-semibold rounded-pill w-50"
                                     data-bs-toggle="modal"
                                     data-bs-target="#modalEliminar-@f.Id"
                                     data-testid="boton-eliminar">
-                                Eliminar
+                                @Localizador["Eliminar"]
                             </button>
                         </div>
                     }
@@ -147,21 +151,21 @@
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
                             <div class="modal-header bg-danger bg-gradient text-white border-0">
-                                <h2 class="modal-title fs-5 fw-bold" id="modalEliminarLabel-@f.Id">Confirmar eliminación</h2>
-                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                <h2 class="modal-title fs-5 fw-bold" id="modalEliminarLabel-@f.Id">@Localizador["Confirmar eliminación"]</h2>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="@Localizador["Cerrar"]"></button>
                             </div>
                             <div class="modal-body p-4">
                                 <p class="mb-0">
-                                    ¿Seguro que quieres eliminar <strong>@f.Name</strong>? Esta acción no se puede deshacer.
+                                    @Localizador["¿Seguro que quieres eliminar {0}? Esta acción no se puede deshacer.", f.Name]
                                 </p>
                             </div>
                             <div class="modal-footer border-0 bg-body-tertiary px-4 py-3">
                                 <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
-                                    Cancelar
+                                    @Localizador["Cancelar"]
                                 </button>
                                 <form asp-page="/Funkos/IndexModel" asp-page-handler="Eliminar" asp-route-id="@f.Id" method="post" class="m-0">
                                     <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold" data-testid="confirmar-eliminar-@f.Id">
-                                        Sí, eliminar
+                                        @Localizador["Sí, eliminar"]
                                     </button>
                                 </form>
                             </div>

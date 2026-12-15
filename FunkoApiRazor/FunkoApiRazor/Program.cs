@@ -1,11 +1,13 @@
 using FluentValidation;
 using FunkoApiMongo.Cache;
 using FunkoApiMongo.Config;
+using FunkoApiRazor;
 using FunkoApiV._2.Config;
 using FunkoApiV._2.Entity;
 using FunkoApiV._2.Infrastructure;
 using FunkoApiV._2.Seeders;
 using FunkoApiV._2.Validator;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
@@ -21,7 +23,9 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
     .Enrich.FromLogContext());
 
 // 2. Razor Pages + Validadores
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
 builder.Services.AddValidatorsFromAssemblyContaining<FunkoCreateValidator>();
 builder.Services.AddSessionState(".AspNetCore.Session.RazorPages");
 
@@ -44,6 +48,9 @@ builder.Services.Configure<SmtpSettings>(
 builder.Services.AddStackExchangeRedisCache(options =>
     options.Configuration = FunkoConfig.RedisConnection);
 builder.Services.AddSingleton<ICacheService, RedisService>();
+builder.Services.AddAppLocation();
+builder.Services.Configure<MvcDataAnnotationsLocalizationOptions>(options =>
+    options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 
 // 6. Scrutor (repositorios, servicios y decoradores de caché)
 builder.Services.AddDependencies();
@@ -79,6 +86,8 @@ using (var scope = app.Services.CreateScope()) {
             logger);
     }
 }
+
+app.UseAppLocation();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();

@@ -2,7 +2,7 @@
 @model FunkoApiRazor.Pages.Account.Login
 
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = Localizador["Login"].Value;
 }
 
 <div class="row justify-content-center py-4">
@@ -10,10 +10,10 @@
         <div class="card border-0 shadow rounded-4 overflow-hidden">
             <div class="bg-dark bg-gradient text-white p-4">
                 <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-1 mb-2">
-                    Acceso
+                    @Localizador["Acceso"]
                 </span>
-                <h1 class="h3 fw-bold mb-1">Iniciar sesión</h1>
-                <p class="text-white-50 small mb-0">Accede a tu cuenta de Funko App</p>
+                <h1 class="h3 fw-bold mb-1">@Localizador["Iniciar sesión"]</h1>
+                <p class="text-white-50 small mb-0">@Localizador["Accede a tu cuenta de Funko App"]</p>
             </div>
 
             <div class="card-body p-4">
@@ -41,10 +41,10 @@
 
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-dark btn-lg rounded-pill fw-semibold" data-testid="boton-entrar">
-                            Entrar
+                            @Localizador["Entrar"]
                         </button>
                         <a class="btn btn-outline-secondary rounded-pill" asp-page="/Account/Register">
-                            Crear Cuenta
+                            @Localizador["Crear Cuenta"]
                         </a>
                     </div>
                 </form>

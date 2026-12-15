@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ナビゲーションとレイアウト -->
+  <data name="Abrir navegación" xml:space="preserve">
+    <value>ナビゲーションを開く</value>
+  </data>
+  <data name="Catálogo" xml:space="preserve">
+    <value>カタログ</value>
+  </data>
+  <data name="Categorías" xml:space="preserve">
+    <value>カテゴリー</value>
+  </data>
+  <data name="Acerca de" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Carrito" xml:space="preserve">
+    <value>カート</value>
+  </data>
+  <data name="Ir a Mi cuenta" xml:space="preserve">
+    <value>マイアカウントへ</value>
+  </data>
+  <data name="Cerrar sesión" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="Iniciar sesión" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="Registrarse" xml:space="preserve">
+    <value>新規登録</value>
+  </data>
+  <data name="2ºDAW - Entorno Servidor - 2026" xml:space="preserve">
+    <value>2ºDAW - サーバーサイド開発 - 2026</value>
+  </data>
+
+  <!-- Funkoカタログ -->
+  <data name="Colección Oficial" xml:space="preserve">
+    <value>公式コレクション</value>
+  </data>
+  <data name="Explora, filtra y gestiona tu catálogo de figuras" xml:space="preserve">
+    <value>フィギュアのカタログを閲覧・絞り込み・管理</value>
+  </data>
+  <data name="+ Nuevo Funko" xml:space="preserve">
+    <value>+ 新規Funko</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Buscar figura" xml:space="preserve">
+    <value>フィギュアを検索</value>
+  </data>
+  <data name="Nombre del funko..." xml:space="preserve">
+    <value>Funko名...</value>
+  </data>
+  <data name="Categoría" xml:space="preserve">
+    <value>カテゴリー</value>
+  </data>
+  <data name="-- Todas --" xml:space="preserve">
+    <value>-- すべて --</value>
+  </data>
+  <data name="Proveedor" xml:space="preserve">
+    <value>仕入先</value>
+  </data>
+  <data name="-- Todos --" xml:space="preserve">
+    <value>-- すべて --</value>
+  </data>
+  <data name="Filtrar" xml:space="preserve">
+    <value>絞り込む</value>
+  </data>
+  <data name="Limpiar" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="Stock: {0}" xml:space="preserve">
+    <value>在庫: {0}</value>
+  </data>
+  <data name="Cat ID:" xml:space="preserve">
+    <value>カテゴリID:</value>
+  </data>
+  <data name="Prov ID:" xml:space="preserve">
+    <value>仕入先ID:</value>
+  </data>
+  <data name="Añadir al carrito" xml:space="preserve">
+    <value>カートに追加</value>
+  </data>
+  <data name="Sin stock" xml:space="preserve">
+    <value>在庫切れ</value>
+  </data>
+  <data name="Editar" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Eliminar" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Confirmar eliminación" xml:space="preserve">
+    <value>削除の確認</value>
+  </data>
+  <data name="¿Seguro que quieres eliminar {0}? Esta acción no se puede deshacer." xml:space="preserve">
+    <value>{0} を削除してもよろしいですか？この操作は取り消せません。</value>
+  </data>
+  <data name="Cancelar" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Sí, eliminar" xml:space="preserve">
+    <value>はい、削除します</value>
+  </data>
+
+  <!-- カテゴリー -->
+  <data name="Colecciones · {0} temáticas" xml:space="preserve">
+    <value>コレクション · {0} テーマ</value>
+  </data>
+  <data name="Elige una colección para ver todos sus Funkos" xml:space="preserve">
+    <value>コレクションを選択してすべてのFunkoを表示</value>
+  </data>
+  <data name="Ver todo el catálogo" xml:space="preserve">
+    <value>全カタログを見る</value>
+  </data>
+
+  <!-- Funkoの作成と編集 -->
+  <data name="Crear Funko" xml:space="preserve">
+    <value>Funkoを作成</value>
+  </data>
+  <data name="Nuevo Registro" xml:space="preserve">
+    <value>新規登録</value>
+  </data>
+  <data name="Añade una nueva figura a tu catálogo" xml:space="preserve">
+    <value>カタログに新しいフィギュアを追加</value>
+  </data>
+  <data name="Volver" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Nombre del Funko" xml:space="preserve">
+    <value>Funko名</value>
+  </data>
+  <data name="Ej: Goku Super Saiyan" xml:space="preserve">
+    <value>例: 超サイヤ人 悟空</value>
+  </data>
+  <data name="Precio" xml:space="preserve">
+    <value>価格</value>
+  </data>
+  <data name="Stock disponible" xml:space="preserve">
+    <value>在庫数</value>
+  </data>
+  <data name="uds" xml:space="preserve">
+    <value>個</value>
+  </data>
+  <data name="-- Selecciona una --" xml:space="preserve">
+    <value>-- 選択してください --</value>
+  </data>
+  <data name="-- Selecciona uno --" xml:space="preserve">
+    <value>-- 選択してください --</value>
+  </data>
+  <data name="Imagen de la figura (opcional)" xml:space="preserve">
+    <value>フィギュア画像（任意）</value>
+  </data>
+  <data name="Formatos permitidos: JPG, PNG o GIF. Si la dejas vacía se usará la imagen por defecto." xml:space="preserve">
+    <value>対応形式: JPG、PNG、GIF。空のままにするとデフォルト画像が使用されます。</value>
+  </data>
+  <data name="Editar Funko" xml:space="preserve">
+    <value>Funkoを編集</value>
+  </data>
+  <data name="Edición" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Modifica los datos o la imagen de la figura" xml:space="preserve">
+    <value>フィギュアの情報または画像を変更</value>
+  </data>
+  <data name="Imagen actual" xml:space="preserve">
+    <value>現在の画像</value>
+  </data>
+  <data name="Imagen de {0}" xml:space="preserve">
+    <value>{0} の画像</value>
+  </data>
+  <data name="Nueva imagen (opcional)" xml:space="preserve">
+    <value>新しい画像（任意）</value>
+  </data>
+  <data name="Si no subes ninguna, se mantendrá la imagen actual." xml:space="preserve">
+    <value>アップロードしない場合、現在の画像が維持されます。</value>
+  </data>
+  <data name="Guardar cambios" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <data name="Funko &quot;{0}&quot; creado correctamente" xml:space="preserve">
+    <value>Funko「{0}」が正常に作成されました</value>
+  </data>
+  <data name="Producto &quot;{0}&quot; actualizado correctamente" xml:space="preserve">
+    <value>商品「{0}」が正常に更新されました</value>
+  </data>
+
+  <!-- カート -->
+  <data name="Carrito de Compra" xml:space="preserve">
+    <value>ショッピングカート</value>
+  </data>
+  <data name="Tu pedido" xml:space="preserve">
+    <value>ご注文</value>
+  </data>
+  <data name="Tu carrito" xml:space="preserve">
+    <value>あなたのカート</value>
+  </data>
+  <data name="Aún no tienes figuras seleccionadas" xml:space="preserve">
+    <value>まだフィギュアが選択されていません</value>
+  </data>
+  <data name="1 unidad en tu cesta" xml:space="preserve">
+    <value>カートに1点あります</value>
+  </data>
+  <data name="{0} unidades en tu cesta" xml:space="preserve">
+    <value>カートに{0}点あります</value>
+  </data>
+  <data name="Seguir comprando" xml:space="preserve">
+    <value>買い物を続ける</value>
+  </data>
+  <data name="Tu carrito está vacío" xml:space="preserve">
+    <value>カートは空です</value>
+  </data>
+  <data name="Volver al catálogo" xml:space="preserve">
+    <value>カタログに戻る</value>
+  </data>
+  <data name="Funko" xml:space="preserve">
+    <value>Funko</value>
+  </data>
+  <data name="Cantidad" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>小計</value>
+  </data>
+  <data name="Acciones" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Quitar" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Total del pedido" xml:space="preserve">
+    <value>注文合計</value>
+  </data>
+  <data name="1 unidad" xml:space="preserve">
+    <value>1点</value>
+  </data>
+  <data name="{0} unidades" xml:space="preserve">
+    <value>{0}点</value>
+  </data>
+  <data name="Vaciar carrito" xml:space="preserve">
+    <value>カートを空にする</value>
+  </data>
+  <data name="No hay más stock disponible de {0} (máximo {1})." xml:space="preserve">
+    <value>{0} の在庫がこれ以上ありません（最大 {1}）。</value>
+  </data>
+  <data name="{0} se a añadido al carrito" xml:space="preserve">
+    <value>{0} をカートに追加しました</value>
+  </data>
+  <data name="{0} se ha añadido al carrito" xml:space="preserve">
+    <value>{0} をカートに追加しました</value>
+  </data>
+  <data name="Fumko retirado del carrito" xml:space="preserve">
+    <value>Funkoをカートから削除しました</value>
+  </data>
+  <data name="Funko retirado del carrito" xml:space="preserve">
+    <value>Funkoをカートから削除しました</value>
+  </data>
+  <data name="Este funko ya no estaba en el carrito" xml:space="preserve">
+    <value>このFunkoはすでにカートにありませんでした</value>
+  </data>
+  <data name="Carrito vaciado" xml:space="preserve">
+    <value>カートを空にしました</value>
+  </data>
+
+  <!-- アカウント・ログイン・登録・アクセス拒否 -->
+  <data name="Login" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="Acceso" xml:space="preserve">
+    <value>アクセス</value>
+  </data>
+  <data name="Accede a tu cuenta de Funko App" xml:space="preserve">
+    <value>Funko Appアカウントにログイン</value>
+  </data>
+  <data name="Entrar" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="Crear Cuenta" xml:space="preserve">
+    <value>アカウント作成</value>
+  </data>
+  <data name="La cuenta está bloqueada por intentarlo varias veces" xml:space="preserve">
+    <value>複数回の試行失敗によりアカウントがロックされています</value>
+  </data>
+  <data name="Correo/Clave Incorrecto" xml:space="preserve">
+    <value>メールアドレスまたはパスワードが正しくありません</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>新規登録</value>
+  </data>
+  <data name="Nueva cuenta" xml:space="preserve">
+    <value>新規アカウント</value>
+  </data>
+  <data name="Regístrate para empezar en Funko App" xml:space="preserve">
+    <value>Funko Appを始めるために登録してください</value>
+  </data>
+  <data name="Ya tengo cuenta" xml:space="preserve">
+    <value>すでにアカウントをお持ちの方</value>
+  </data>
+  <data name="Cuenta: {0} creada" xml:space="preserve">
+    <value>アカウント {0} を作成しました</value>
+  </data>
+  <data name="Mi cuenta" xml:space="preserve">
+    <value>マイアカウント</value>
+  </data>
+  <data name="Perfil y seguridad" xml:space="preserve">
+    <value>プロフィールとセキュリティ</value>
+  </data>
+  <data name="Conectado como" xml:space="preserve">
+    <value>ログイン中:</value>
+  </data>
+  <data name="Salir de la cuenta" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="Cambiar contraseña" xml:space="preserve">
+    <value>パスワード変更</value>
+  </data>
+  <data name="Usa al menos 8 caracteres con mayúsculas, minúsculas, números y un símbolo." xml:space="preserve">
+    <value>大文字・小文字・数字・記号を含む8文字以上を使用してください。</value>
+  </data>
+  <data name="Contraseña actual" xml:space="preserve">
+    <value>現在のパスワード</value>
+  </data>
+  <data name="Nueva contraseña" xml:space="preserve">
+    <value>新しいパスワード</value>
+  </data>
+  <data name="Confirmar nueva contraseña" xml:space="preserve">
+    <value>新しいパスワード（確認）</value>
+  </data>
+  <data name="Actualizar contraseña" xml:space="preserve">
+    <value>パスワードを更新</value>
+  </data>
+  <data name="Contraseña actualizada correctamente." xml:space="preserve">
+    <value>パスワードが正常に更新されました。</value>
+  </data>
+  <data name="Acceso Denegado" xml:space="preserve">
+    <value>アクセス拒否</value>
+  </data>
+  <data name="403 · Prohibido" xml:space="preserve">
+    <value>403 · 禁止</value>
+  </data>
+  <data name="Solo un usuario con rol administrador puede acceder a esta sección." xml:space="preserve">
+    <value>管理者権限を持つユーザーのみがこのセクションにアクセスできます。</value>
+  </data>
+
+  <!-- 概要・ホーム・エラー -->
+  <data name="2º DAW · Entorno Servidor" xml:space="preserve">
+    <value>2º DAW · サーバーサイド開発</value>
+  </data>
+  <data name="Funko Api desarrollada por:" xml:space="preserve">
+    <value>Funko API 開発者:</value>
+  </data>
+  <data name="Desarrollador" xml:space="preserve">
+    <value>開発者</value>
+  </data>
+  <data name="Home page" xml:space="preserve">
+    <value>ホームページ</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>ようこそ</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>リクエストの処理中にエラーが発生しました。</value>
+  </data>
+
+  <!-- DataAnnotations バリデーション -->
+  <data name="El correo es obligatorio" xml:space="preserve">
+    <value>メールアドレスは必須です</value>
+  </data>
+  <data name="El correo no tiene un formato válido" xml:space="preserve">
+    <value>メールアドレスの形式が正しくありません</value>
+  </data>
+  <data name="La clave es obligatoria" xml:space="preserve">
+    <value>パスワードは必須です</value>
+  </data>
+  <data name="Recordarme" xml:space="preserve">
+    <value>ログイン状態を保持</value>
+  </data>
+  <data name="La clave debe tener al menos 8 caracteres" xml:space="preserve">
+    <value>パスワードは8文字以上である必要があります</value>
+  </data>
+  <data name="Repite la clave" xml:space="preserve">
+    <value>パスワードを再入力してください</value>
+  </data>
+  <data name="Las claves no coinciden" xml:space="preserve">
+    <value>パスワードが一致しません</value>
+  </data>
+  <data name="La contraseña actual es obligatoria" xml:space="preserve">
+    <value>現在のパスワードは必須です</value>
+  </data>
+  <data name="La nueva contraseña es obligatoria" xml:space="preserve">
+    <value>新しいパスワードは必須です</value>
+  </data>
+  <data name="La nueva contraseña debe tener al menos 8 caracteres" xml:space="preserve">
+    <value>新しいパスワードは8文字以上である必要があります</value>
+  </data>
+  <data name="Debes confirmar la nueva contraseña" xml:space="preserve">
+    <value>新しいパスワードを確認入力してください</value>
+  </data>
+  <data name="Las contraseñas no coinciden" xml:space="preserve">
+    <value>パスワードが一致しません</value>
+  </data>
+
+  <!-- FluentValidation バリデーション -->
+  <data name="El nombre es obligatorio" xml:space="preserve">
+    <value>名前は必須です</value>
+  </data>
+  <data name="El nombre debe tener 2 caracteres al menos" xml:space="preserve">
+    <value>名前は2文字以上である必要があります</value>
+  </data>
+  <data name="El nombre solo puede tener 20 caracteres" xml:space="preserve">
+    <value>名前は20文字以内で入力してください</value>
+  </data>
+  <data name="El precio debe estar entre 0.01 y 50.0" xml:space="preserve">
+    <value>価格は0.01から50.0の間である必要があります</value>
+  </data>
+  <data name="El stock no puede ser negativo" xml:space="preserve">
+    <value>在庫数は負の値にできません</value>
+  </data>
+  <data name="El ID de la categoría es obligatorio" xml:space="preserve">
+    <value>カテゴリーIDは必須です</value>
+  </data>
+  <data name="El ID de la categoría debe tener 11 caracteres" xml:space="preserve">
+    <value>カテゴリーIDは11文字である必要があります</value>
+  </data>
+  <data name="El ID del proveedor es obligatorio" xml:space="preserve">
+    <value>仕入先IDは必須です</value>
+  </data>
+  <data name="El ID del proveedor debe ser un ObjectId de 24 caracteres hex" xml:space="preserve">
+    <value>仕入先IDは24桁の16進数ObjectIdである必要があります</value>
+  </data>
+  <data name="La imagen es obligatoria" xml:space="preserve">
+    <value>画像は必須です</value>
+  </data>
+  <data name="La imagen no puede superar los 255 caracteres" xml:space="preserve">
+    <value>画像パスは255文字以内で入力してください</value>
+  </data>
+  <data name="La imagen debe ser una URL HTTP/HTTPS o una ruta que empiece por /uploads/funkos/" xml:space="preserve">
+    <value>画像はHTTP/HTTPSのURL、または /uploads/funkos/ で始まるパスである必要があります</value>
+  </data>
+</root>

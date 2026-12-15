@@ -1,6 +1,6 @@
 ﻿@inject FunkoApiRazor.Service.Carrito.ICarritoService Carrito
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -32,7 +32,7 @@
             </a>
 
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir navegación">
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="@Localizador["Abrir navegación"]">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -41,24 +41,58 @@
                     <li class="nav-item">
                         <a class="nav-link rounded-pill px-3 fw-medium @(esCatalogo ? "active bg-warning text-dark fw-semibold" : "text-white-50 nav-link-hover")"
                            asp-area="" asp-page="/Index">
-                            Catálogo
+                            @Localizador["Catálogo"]
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link rounded-pill px-3 fw-medium @(esCategorias ? "active bg-warning text-dark fw-semibold" : "text-white-50 nav-link-hover")"
                            asp-area="" asp-page="/Funkos/Categorias">
-                            Categorías
+                            @Localizador["Categorías"]
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link rounded-pill px-3 fw-medium @(esAcercaDe ? "active bg-warning text-dark fw-semibold" : "text-white-50 nav-link-hover")"
                            asp-area="" asp-page="/AcercaDe">
-                            Acerca de
+                            @Localizador["Acerca de"]
                         </a>
                     </li>
                 </ul>
 
                 <ul class="navbar-nav align-items-md-center gap-2 mt-3 mt-md-0 pt-2 pt-md-0 border-top border-secondary border-opacity-25 border-md-0">
+                    @{
+                        var culturaActual = System.Globalization.CultureInfo.CurrentUICulture.Name;
+                        var idiomas = new (string Codigo, string Etiqueta)[] {
+                            ("es-ES", "Español"),
+                            ("en-US", "English"),
+                            ("ru-RU", "Русский"),
+                            ("ja-JP", "日本語")
+                        };
+                    }
+                    <li class="nav-item dropdown">
+                        <button class="btn btn-outline-light btn-sm rounded-pill px-3 fw-medium dropdown-toggle d-inline-flex align-items-center gap-1"
+                                type="button"
+                                id="selectorIdioma"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                data-testid="nav-idioma">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z"/>
+                            </svg>
+                            <span>@(culturaActual.Split('-')[0].ToUpperInvariant())</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark shadow-sm" aria-labelledby="selectorIdioma">
+                            @foreach (var (codigo, etiqueta) in idiomas) {
+                                <li>
+                                    <a class="dropdown-item @(culturaActual == codigo ? "active bg-warning text-dark fw-semibold" : "")"
+                                       asp-page="/Idioma"
+                                       asp-route-language="@codigo"
+                                       data-testid="idioma-@codigo">
+                                        @etiqueta (@codigo)
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </li>
                     <li class="nav-item">
                         <a asp-page="/Carrito/CarritoCompra"
                            class="btn btn-sm rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-2 @(esCarrito ? "btn-warning text-dark" : "btn-outline-light")"
@@ -66,7 +100,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
-                            <span>Carrito</span>
+                            <span>@Localizador["Carrito"]</span>
                             @if (totalCarrito > 0) {
                                 <span class="badge rounded-pill @(esCarrito ? "text-bg-dark" : "text-bg-warning text-dark")" data-testid="contador-carrito">
                                     @totalCarrito
@@ -78,7 +112,7 @@
                         <li class="nav-item">
                             <a asp-page="/Account/MiCuenta"
                                class="text-decoration-none d-inline-flex align-items-center gap-2 bg-white bg-opacity-10 border border-white border-opacity-10 rounded-pill px-3 py-1 nav-link-hover"
-                               title="Ir a Mi cuenta"
+                               title="@Localizador["Ir a Mi cuenta"]"
                                data-testid="nav-mi-cuenta">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" class="text-warning" viewBox="0 0 16 16">
                                     <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
@@ -95,19 +129,19 @@
                         <li class="nav-item">
                             <form method="post" asp-page="/Account/SignOut" class="d-inline">
                                 <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-semibold" data-testid="boton-salir">
-                                    Cerrar sesión
+                                    @Localizador["Cerrar sesión"]
                                 </button>
                             </form>
                         </li>
                     } else {
                         <li class="nav-item">
                             <a class="btn btn-outline-light btn-sm rounded-pill px-3 fw-medium" asp-page="/Account/Login" data-testid="nav-login">
-                                Iniciar sesión
+                                @Localizador["Iniciar sesión"]
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="btn btn-warning text-dark btn-sm rounded-pill px-3 fw-semibold shadow-sm" asp-page="/Account/Register" data-testid="nav-register">
-                                Registrarse
+                                @Localizador["Registrarse"]
                             </a>
                         </li>
                     }
@@ -124,7 +158,7 @@
 
 <footer class="border-top footer text-muted">
     <div class="container">
-        2ºDAW - Entorno Servidor - 2026
+        @Localizador["2ºDAW - Entorno Servidor - 2026"]
     </div>
 </footer>
 

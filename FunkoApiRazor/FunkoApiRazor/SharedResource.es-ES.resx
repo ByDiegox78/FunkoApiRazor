@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Navegación y Layout -->
+  <data name="Abrir navegación" xml:space="preserve">
+    <value>Abrir navegación</value>
+  </data>
+  <data name="Catálogo" xml:space="preserve">
+    <value>Catálogo</value>
+  </data>
+  <data name="Categorías" xml:space="preserve">
+    <value>Categorías</value>
+  </data>
+  <data name="Acerca de" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="Carrito" xml:space="preserve">
+    <value>Carrito</value>
+  </data>
+  <data name="Ir a Mi cuenta" xml:space="preserve">
+    <value>Ir a Mi cuenta</value>
+  </data>
+  <data name="Cerrar sesión" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="Iniciar sesión" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="Registrarse" xml:space="preserve">
+    <value>Registrarse</value>
+  </data>
+  <data name="2ºDAW - Entorno Servidor - 2026" xml:space="preserve">
+    <value>2ºDAW - Entorno Servidor - 2026</value>
+  </data>
+
+  <!-- Catálogo de Funkos -->
+  <data name="Colección Oficial" xml:space="preserve">
+    <value>Colección Oficial</value>
+  </data>
+  <data name="Explora, filtra y gestiona tu catálogo de figuras" xml:space="preserve">
+    <value>Explora, filtra y gestiona tu catálogo de figuras</value>
+  </data>
+  <data name="+ Nuevo Funko" xml:space="preserve">
+    <value>+ Nuevo Funko</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Buscar figura" xml:space="preserve">
+    <value>Buscar figura</value>
+  </data>
+  <data name="Nombre del funko..." xml:space="preserve">
+    <value>Nombre del funko...</value>
+  </data>
+  <data name="Categoría" xml:space="preserve">
+    <value>Categoría</value>
+  </data>
+  <data name="-- Todas --" xml:space="preserve">
+    <value>-- Todas --</value>
+  </data>
+  <data name="Proveedor" xml:space="preserve">
+    <value>Proveedor</value>
+  </data>
+  <data name="-- Todos --" xml:space="preserve">
+    <value>-- Todos --</value>
+  </data>
+  <data name="Filtrar" xml:space="preserve">
+    <value>Filtrar</value>
+  </data>
+  <data name="Limpiar" xml:space="preserve">
+    <value>Limpiar</value>
+  </data>
+  <data name="Stock: {0}" xml:space="preserve">
+    <value>Stock: {0}</value>
+  </data>
+  <data name="Cat ID:" xml:space="preserve">
+    <value>Cat ID:</value>
+  </data>
+  <data name="Prov ID:" xml:space="preserve">
+    <value>Prov ID:</value>
+  </data>
+  <data name="Añadir al carrito" xml:space="preserve">
+    <value>Añadir al carrito</value>
+  </data>
+  <data name="Sin stock" xml:space="preserve">
+    <value>Sin stock</value>
+  </data>
+  <data name="Editar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Eliminar" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Confirmar eliminación" xml:space="preserve">
+    <value>Confirmar eliminación</value>
+  </data>
+  <data name="¿Seguro que quieres eliminar {0}? Esta acción no se puede deshacer." xml:space="preserve">
+    <value>¿Seguro que quieres eliminar {0}? Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Sí, eliminar" xml:space="preserve">
+    <value>Sí, eliminar</value>
+  </data>
+
+  <!-- Categorías -->
+  <data name="Colecciones · {0} temáticas" xml:space="preserve">
+    <value>Colecciones · {0} temáticas</value>
+  </data>
+  <data name="Elige una colección para ver todos sus Funkos" xml:space="preserve">
+    <value>Elige una colección para ver todos sus Funkos</value>
+  </data>
+  <data name="Ver todo el catálogo" xml:space="preserve">
+    <value>Ver todo el catálogo</value>
+  </data>
+
+  <!-- Crear y Editar Funko -->
+  <data name="Crear Funko" xml:space="preserve">
+    <value>Crear Funko</value>
+  </data>
+  <data name="Nuevo Registro" xml:space="preserve">
+    <value>Nuevo Registro</value>
+  </data>
+  <data name="Añade una nueva figura a tu catálogo" xml:space="preserve">
+    <value>Añade una nueva figura a tu catálogo</value>
+  </data>
+  <data name="Volver" xml:space="preserve">
+    <value>Volver</value>
+  </data>
+  <data name="Nombre del Funko" xml:space="preserve">
+    <value>Nombre del Funko</value>
+  </data>
+  <data name="Ej: Goku Super Saiyan" xml:space="preserve">
+    <value>Ej: Goku Super Saiyan</value>
+  </data>
+  <data name="Precio" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="Stock disponible" xml:space="preserve">
+    <value>Stock disponible</value>
+  </data>
+  <data name="uds" xml:space="preserve">
+    <value>uds</value>
+  </data>
+  <data name="-- Selecciona una --" xml:space="preserve">
+    <value>-- Selecciona una --</value>
+  </data>
+  <data name="-- Selecciona uno --" xml:space="preserve">
+    <value>-- Selecciona uno --</value>
+  </data>
+  <data name="Imagen de la figura (opcional)" xml:space="preserve">
+    <value>Imagen de la figura (opcional)</value>
+  </data>
+  <data name="Formatos permitidos: JPG, PNG o GIF. Si la dejas vacía se usará la imagen por defecto." xml:space="preserve">
+    <value>Formatos permitidos: JPG, PNG o GIF. Si la dejas vacía se usará la imagen por defecto.</value>
+  </data>
+  <data name="Editar Funko" xml:space="preserve">
+    <value>Editar Funko</value>
+  </data>
+  <data name="Edición" xml:space="preserve">
+    <value>Edición</value>
+  </data>
+  <data name="Modifica los datos o la imagen de la figura" xml:space="preserve">
+    <value>Modifica los datos o la imagen de la figura</value>
+  </data>
+  <data name="Imagen actual" xml:space="preserve">
+    <value>Imagen actual</value>
+  </data>
+  <data name="Imagen de {0}" xml:space="preserve">
+    <value>Imagen de {0}</value>
+  </data>
+  <data name="Nueva imagen (opcional)" xml:space="preserve">
+    <value>Nueva imagen (opcional)</value>
+  </data>
+  <data name="Si no subes ninguna, se mantendrá la imagen actual." xml:space="preserve">
+    <value>Si no subes ninguna, se mantendrá la imagen actual.</value>
+  </data>
+  <data name="Guardar cambios" xml:space="preserve">
+    <value>Guardar cambios</value>
+  </data>
+  <data name="Funko &quot;{0}&quot; creado correctamente" xml:space="preserve">
+    <value>Funko "{0}" creado correctamente</value>
+  </data>
+  <data name="Producto &quot;{0}&quot; actualizado correctamente" xml:space="preserve">
+    <value>Producto "{0}" actualizado correctamente</value>
+  </data>
+
+  <!-- Carrito -->
+  <data name="Carrito de Compra" xml:space="preserve">
+    <value>Carrito de Compra</value>
+  </data>
+  <data name="Tu pedido" xml:space="preserve">
+    <value>Tu pedido</value>
+  </data>
+  <data name="Tu carrito" xml:space="preserve">
+    <value>Tu carrito</value>
+  </data>
+  <data name="Aún no tienes figuras seleccionadas" xml:space="preserve">
+    <value>Aún no tienes figuras seleccionadas</value>
+  </data>
+  <data name="1 unidad en tu cesta" xml:space="preserve">
+    <value>1 unidad en tu cesta</value>
+  </data>
+  <data name="{0} unidades en tu cesta" xml:space="preserve">
+    <value>{0} unidades en tu cesta</value>
+  </data>
+  <data name="Seguir comprando" xml:space="preserve">
+    <value>Seguir comprando</value>
+  </data>
+  <data name="Tu carrito está vacío" xml:space="preserve">
+    <value>Tu carrito está vacío</value>
+  </data>
+  <data name="Volver al catálogo" xml:space="preserve">
+    <value>Volver al catálogo</value>
+  </data>
+  <data name="Funko" xml:space="preserve">
+    <value>Funko</value>
+  </data>
+  <data name="Cantidad" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="Acciones" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Quitar" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="Total del pedido" xml:space="preserve">
+    <value>Total del pedido</value>
+  </data>
+  <data name="1 unidad" xml:space="preserve">
+    <value>1 unidad</value>
+  </data>
+  <data name="{0} unidades" xml:space="preserve">
+    <value>{0} unidades</value>
+  </data>
+  <data name="Vaciar carrito" xml:space="preserve">
+    <value>Vaciar carrito</value>
+  </data>
+  <data name="No hay más stock disponible de {0} (máximo {1})." xml:space="preserve">
+    <value>No hay más stock disponible de {0} (máximo {1}).</value>
+  </data>
+  <data name="{0} se a añadido al carrito" xml:space="preserve">
+    <value>{0} se ha añadido al carrito</value>
+  </data>
+  <data name="{0} se ha añadido al carrito" xml:space="preserve">
+    <value>{0} se ha añadido al carrito</value>
+  </data>
+  <data name="Fumko retirado del carrito" xml:space="preserve">
+    <value>Funko retirado del carrito</value>
+  </data>
+  <data name="Funko retirado del carrito" xml:space="preserve">
+    <value>Funko retirado del carrito</value>
+  </data>
+  <data name="Este funko ya no estaba en el carrito" xml:space="preserve">
+    <value>Este funko ya no estaba en el carrito</value>
+  </data>
+  <data name="Carrito vaciado" xml:space="preserve">
+    <value>Carrito vaciado</value>
+  </data>
+
+  <!-- Cuenta, Login, Registro y Acceso Denegado -->
+  <data name="Login" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="Acceso" xml:space="preserve">
+    <value>Acceso</value>
+  </data>
+  <data name="Accede a tu cuenta de Funko App" xml:space="preserve">
+    <value>Accede a tu cuenta de Funko App</value>
+  </data>
+  <data name="Entrar" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="Crear Cuenta" xml:space="preserve">
+    <value>Crear Cuenta</value>
+  </data>
+  <data name="La cuenta está bloqueada por intentarlo varias veces" xml:space="preserve">
+    <value>La cuenta está bloqueada por intentarlo varias veces</value>
+  </data>
+  <data name="Correo/Clave Incorrecto" xml:space="preserve">
+    <value>Correo/Clave Incorrecto</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="Nueva cuenta" xml:space="preserve">
+    <value>Nueva cuenta</value>
+  </data>
+  <data name="Regístrate para empezar en Funko App" xml:space="preserve">
+    <value>Regístrate para empezar en Funko App</value>
+  </data>
+  <data name="Ya tengo cuenta" xml:space="preserve">
+    <value>Ya tengo cuenta</value>
+  </data>
+  <data name="Cuenta: {0} creada" xml:space="preserve">
+    <value>Cuenta: {0} creada</value>
+  </data>
+  <data name="Mi cuenta" xml:space="preserve">
+    <value>Mi cuenta</value>
+  </data>
+  <data name="Perfil y seguridad" xml:space="preserve">
+    <value>Perfil y seguridad</value>
+  </data>
+  <data name="Conectado como" xml:space="preserve">
+    <value>Conectado como</value>
+  </data>
+  <data name="Salir de la cuenta" xml:space="preserve">
+    <value>Salir de la cuenta</value>
+  </data>
+  <data name="Cambiar contraseña" xml:space="preserve">
+    <value>Cambiar contraseña</value>
+  </data>
+  <data name="Usa al menos 8 caracteres con mayúsculas, minúsculas, números y un símbolo." xml:space="preserve">
+    <value>Usa al menos 8 caracteres con mayúsculas, minúsculas, números y un símbolo.</value>
+  </data>
+  <data name="Contraseña actual" xml:space="preserve">
+    <value>Contraseña actual</value>
+  </data>
+  <data name="Nueva contraseña" xml:space="preserve">
+    <value>Nueva contraseña</value>
+  </data>
+  <data name="Confirmar nueva contraseña" xml:space="preserve">
+    <value>Confirmar nueva contraseña</value>
+  </data>
+  <data name="Actualizar contraseña" xml:space="preserve">
+    <value>Actualizar contraseña</value>
+  </data>
+  <data name="Contraseña actualizada correctamente." xml:space="preserve">
+    <value>Contraseña actualizada correctamente.</value>
+  </data>
+  <data name="Acceso Denegado" xml:space="preserve">
+    <value>Acceso Denegado</value>
+  </data>
+  <data name="403 · Prohibido" xml:space="preserve">
+    <value>403 · Prohibido</value>
+  </data>
+  <data name="Solo un usuario con rol administrador puede acceder a esta sección." xml:space="preserve">
+    <value>Solo un usuario con rol administrador puede acceder a esta sección.</value>
+  </data>
+
+  <!-- Acerca De, Inicio y Error -->
+  <data name="2º DAW · Entorno Servidor" xml:space="preserve">
+    <value>2º DAW · Entorno Servidor</value>
+  </data>
+  <data name="Funko Api desarrollada por:" xml:space="preserve">
+    <value>Funko Api desarrollada por:</value>
+  </data>
+  <data name="Desarrollador" xml:space="preserve">
+    <value>Desarrollador</value>
+  </data>
+  <data name="Home page" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Bienvenido</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>Se produjo un error al procesar tu solicitud.</value>
+  </data>
+
+  <!-- Validaciones DataAnnotations -->
+  <data name="El correo es obligatorio" xml:space="preserve">
+    <value>El correo es obligatorio</value>
+  </data>
+  <data name="El correo no tiene un formato válido" xml:space="preserve">
+    <value>El correo no tiene un formato válido</value>
+  </data>
+  <data name="La clave es obligatoria" xml:space="preserve">
+    <value>La clave es obligatoria</value>
+  </data>
+  <data name="Recordarme" xml:space="preserve">
+    <value>Recordarme</value>
+  </data>
+  <data name="La clave debe tener al menos 8 caracteres" xml:space="preserve">
+    <value>La clave debe tener al menos 8 caracteres</value>
+  </data>
+  <data name="Repite la clave" xml:space="preserve">
+    <value>Repite la clave</value>
+  </data>
+  <data name="Las claves no coinciden" xml:space="preserve">
+    <value>Las claves no coinciden</value>
+  </data>
+  <data name="La contraseña actual es obligatoria" xml:space="preserve">
+    <value>La contraseña actual es obligatoria</value>
+  </data>
+  <data name="La nueva contraseña es obligatoria" xml:space="preserve">
+    <value>La nueva contraseña es obligatoria</value>
+  </data>
+  <data name="La nueva contraseña debe tener al menos 8 caracteres" xml:space="preserve">
+    <value>La nueva contraseña debe tener al menos 8 caracteres</value>
+  </data>
+  <data name="Debes confirmar la nueva contraseña" xml:space="preserve">
+    <value>Debes confirmar la nueva contraseña</value>
+  </data>
+  <data name="Las contraseñas no coinciden" xml:space="preserve">
+    <value>Las contraseñas no coinciden</value>
+  </data>
+
+  <!-- Validaciones FluentValidation -->
+  <data name="El nombre es obligatorio" xml:space="preserve">
+    <value>El nombre es obligatorio</value>
+  </data>
+  <data name="El nombre debe tener 2 caracteres al menos" xml:space="preserve">
+    <value>El nombre debe tener 2 caracteres al menos</value>
+  </data>
+  <data name="El nombre solo puede tener 20 caracteres" xml:space="preserve">
+    <value>El nombre solo puede tener 20 caracteres</value>
+  </data>
+  <data name="El precio debe estar entre 0.01 y 50.0" xml:space="preserve">
+    <value>El precio debe estar entre 0.01 y 50.0</value>
+  </data>
+  <data name="El stock no puede ser negativo" xml:space="preserve">
+    <value>El stock no puede ser negativo</value>
+  </data>
+  <data name="El ID de la categoría es obligatorio" xml:space="preserve">
+    <value>El ID de la categoría es obligatorio</value>
+  </data>
+  <data name="El ID de la categoría debe tener 11 caracteres" xml:space="preserve">
+    <value>El ID de la categoría debe tener 11 caracteres</value>
+  </data>
+  <data name="El ID del proveedor es obligatorio" xml:space="preserve">
+    <value>El ID del proveedor es obligatorio</value>
+  </data>
+  <data name="El ID del proveedor debe ser un ObjectId de 24 caracteres hex" xml:space="preserve">
+    <value>El ID del proveedor debe ser un ObjectId de 24 caracteres hex</value>
+  </data>
+  <data name="La imagen es obligatoria" xml:space="preserve">
+    <value>La imagen es obligatoria</value>
+  </data>
+  <data name="La imagen no puede superar los 255 caracteres" xml:space="preserve">
+    <value>La imagen no puede superar los 255 caracteres</value>
+  </data>
+  <data name="La imagen debe ser una URL HTTP/HTTPS o una ruta que empiece por /uploads/funkos/" xml:space="preserve">
+    <value>La imagen debe ser una URL HTTP/HTTPS o una ruta que empiece por /uploads/funkos/</value>
+  </data>
+</root>

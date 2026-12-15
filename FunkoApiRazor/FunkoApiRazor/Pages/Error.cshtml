@@ -1,11 +1,11 @@
 ﻿@page
 @model ErrorModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = Localizador["Error"].Value;
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<h1 class="text-danger">@Localizador["Error"].</h1>
+<h2 class="text-danger">@Localizador["An error occurred while processing your request."]</h2>
 
 @if (Model.ShowRequestId) {
     <p>

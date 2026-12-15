@@ -1,17 +1,21 @@
 ﻿@page
 @model FunkoApiRazor.Pages.Funkos.Categorias
 
+@{
+    ViewData["Title"] = Localizador["Categorías"].Value;
+}
+
 <div class="bg-dark bg-gradient text-white rounded-4 p-4 p-md-5 mb-4 shadow-lg border-bottom border-warning border-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
             <span class="badge rounded-pill text-bg-warning text-uppercase px-3 py-2 mb-2">
-                Colecciones · @Model.CategoriaResponses.TotalCount temáticas
+                @Localizador["Colecciones · {0} temáticas", Model.CategoriaResponses.TotalCount]
             </span>
-            <h1 class="display-5 fw-bold mb-1">Categorías</h1>
-            <p class="text-white-50 mb-0">Elige una colección para ver todos sus Funkos</p>
+            <h1 class="display-5 fw-bold mb-1">@Localizador["Categorías"]</h1>
+            <p class="text-white-50 mb-0">@Localizador["Elige una colección para ver todos sus Funkos"]</p>
         </div>
         <a asp-page="/Funkos/IndexModel" class="btn btn-warning btn-lg fw-bold rounded-pill px-4 shadow">
-            Ver todo el catálogo
+            @Localizador["Ver todo el catálogo"]
         </a>
     </div>
 </div>
