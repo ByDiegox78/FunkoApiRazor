@@ -6,7 +6,7 @@ using FunkoApiV._2.Models;
 namespace FunkoApiRazor.Service.Carrito;
 
 public class CarritoService(IHttpContextAccessor accessor) : ICarritoService, IScopedService {
-    private const string CartKey = "Cart";
+    private string CartKey => $"Cart:{accessor.HttpContext?.User.Identity?.Name ?? "anon"}";
 
     private ISession Session => accessor.HttpContext?.Session ??
                                 throw new InvalidOperationException("No hay httpContext disponible");

@@ -8,10 +8,16 @@ using FunkoApiV._2.Service;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace FunkoApiRazor.Pages.Funkos;
 [Authorize(Policy = "RequireAdmin")]
-public class Edit(IFunkoService service, IValidator<FunkoUpdateRequest> validator , ICategoriaService serviceCategoria, IProveedorService proveedorService) : PageModel {
+public class Edit(
+    IFunkoService service, 
+    IValidator<FunkoUpdateRequest> validator , 
+    ICategoriaService serviceCategoria, 
+    IOutputCacheStore  cacheSalida,
+    IProveedorService proveedorService) : PageModel {
     [BindProperty] public FunkoUpdateRequest Funko { get; set; } = new();
     public IReadOnlyList<ProveedorResponseDto> ProveedorResponse { get; set; } = [];
     public PagedResult<CategoriaDto> CategoriaResponses { get; set; } = new();
@@ -55,7 +61,7 @@ public class Edit(IFunkoService service, IValidator<FunkoUpdateRequest> validato
                 return RedirectToPage("/Funkos/IndexModel");
             }
         }
-
+        await cacheSalida.EvictByTagAsync("funkos", default);
         TempData["Exito"] = $"Producto \"{actualizado.Value.Name}\" actualizado correctamente";
         return RedirectToPage("/Funkos/IndexModel");
     }

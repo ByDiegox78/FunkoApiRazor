@@ -8,7 +8,7 @@ namespace FunkoApiRazor.Pages.Account;
 public class SignOut(SignInManager<AppUser> sign) : PageModel {
     public async Task<IActionResult> OnPostAsync() {
         await sign.SignOutAsync();
-        HttpContext.Session.Clear();
+        //HttpContext.Session.Clear();
         return RedirectToPage("/Account/Login");
     }
 }
