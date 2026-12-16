@@ -18,7 +18,9 @@
         var esCategorias = paginaActual == "/Funkos/Categorias";
         var esAcercaDe = paginaActual == "/AcercaDe";
         var esCarrito = paginaActual == "/Carrito/CarritoCompra";
-        var totalCarrito = Carrito.TotalCarritos;
+        var totalCarrito = ViewData["VistaCacheada"] is true && User.Identity?.IsAuthenticated != true
+            ? 0
+            : Carrito.TotalCarritos;
     }
     <nav class="navbar navbar-expand-md navbar-dark bg-dark bg-gradient sticky-top shadow-sm border-bottom border-secondary border-opacity-25 py-2 mb-4">
         <div class="container">

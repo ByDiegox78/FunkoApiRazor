@@ -7,10 +7,16 @@ using FunkoApiV._2.Service;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace FunkoApiRazor.Pages.Funkos;
 [Authorize(Policy = "RequireAdmin")]
-public class Crear(IFunkoService service, IValidator<FunkoCreateRequest> validator, ICategoriaService serviceCategoria, IProveedorService proveedorService) : PageModel {
+public class Crear(
+    IFunkoService service, 
+    IValidator<FunkoCreateRequest> validator, 
+    ICategoriaService serviceCategoria, 
+    IProveedorService proveedorService,
+    IOutputCacheStore cacheSalida) : PageModel {
 
     [BindProperty] public FunkoCreateRequest Funko { get; set; } = new();
     public IReadOnlyList<ProveedorResponseDto> ProveedorResponse { get; set; } = [];
@@ -49,7 +55,7 @@ public class Crear(IFunkoService service, IValidator<FunkoCreateRequest> validat
             await CargarListasAsync();
             return Page();
         }
-
+        await cacheSalida.EvictByTagAsync("funkos", default);
         TempData["Exito"] = $"Funko \"{creado.Value.Name}\" creado correctamente";
         return RedirectToPage("/Funkos/IndexModel");
     }
