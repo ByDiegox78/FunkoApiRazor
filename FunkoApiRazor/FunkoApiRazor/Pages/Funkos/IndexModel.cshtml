@@ -3,6 +3,7 @@
 
 @{
     ViewData["Title"] = Localizador["Catálogo"].Value;
+    ViewData["VistaCacheada"] = true;
 }
 
 <div class="bg-dark bg-gradient text-white rounded-4 p-4 p-md-5 mb-4 shadow-lg">
@@ -21,18 +22,20 @@
         }
     </div>
 </div>
+@if (HttpContext.Request.Cookies.ContainsKey(Microsoft.AspNetCore.Mvc.ViewFeatures.CookieTempDataProvider.CookieName)) {
+    @if (TempData["Exito"] is string exito) {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+            @exito
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizador["Cerrar"]"></button>
+        </div>
+    }
 
-@if (TempData["Exito"] is string exito) {
-    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
-        @exito
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizador["Cerrar"]"></button>
-    </div>
-}
-@if (TempData["Error"] is string error) {
-    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
-        @error
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizador["Cerrar"]"></button>
-    </div>
+    @if (TempData["Error"] is string error) {
+        <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+            @error
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizador["Cerrar"]"></button>
+        </div>
+    }
 }
 
 <div class="card border-0 shadow rounded-4 mb-4">
@@ -120,14 +123,27 @@
                 </div>
 
                 <div class="card-footer bg-white border-0 px-4 pb-4 pt-0 d-flex flex-column gap-2">
-                    <form asp-page="/Carrito/CarritoCompra" asp-page-handler="AddLinea" asp-route-id="@f.Id" method="post">
-                        <button type="submit"
-                                class="btn btn-dark fw-semibold rounded-pill w-100"
-                                disabled="@(f.Stock <= 0)"
-                                data-testid="boton-anadir-carrito-@f.Id">
-                            @(f.Stock > 0 ? Localizador["Añadir al carrito"] : Localizador["Sin stock"])
+                    @if (User.Identity?.IsAuthenticated == true) {
+                        <form asp-page="/Carrito/CarritoCompra" asp-page-handler="AddLinea" asp-route-id="@f.Id" method="post">
+                            <button type="submit"
+                                    class="btn btn-dark fw-semibold rounded-pill w-100"
+                                    disabled="@(f.Stock <= 0)"
+                                    data-testid="boton-anadir-carrito-@f.Id">
+                                @(f.Stock > 0 ? Localizador["Añadir al carrito"] : Localizador["Sin stock"])
+                            </button>
+                        </form>
+                    } else if (f.Stock > 0) {
+                        <a asp-page="/Account/Login"
+                           asp-route-returnUrl="/Funkos/IndexModel"
+                           class="btn btn-dark fw-semibold rounded-pill w-100"
+                           data-testid="boton-anadir-carrito-@f.Id">
+                            @Localizador["Añadir al carrito"]
+                        </a>
+                    } else {
+                        <button type="button" class="btn btn-dark fw-semibold rounded-pill w-100" disabled>
+                            @Localizador["Sin stock"]
                         </button>
-                    </form>
+                    }
 
                     @if (User.IsInRole("ADMIN")) {
                         <div class="d-flex gap-2">

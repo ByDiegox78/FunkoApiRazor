@@ -51,7 +51,7 @@ builder.Services.AddSingleton<ICacheService, RedisService>();
 builder.Services.AddAppLocation();
 builder.Services.Configure<MvcDataAnnotationsLocalizationOptions>(options =>
     options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
-
+builder.Services.AddOutputCacheConfig();
 // 6. Scrutor (repositorios, servicios y decoradores de caché)
 builder.Services.AddDependencies();
 
@@ -87,13 +87,13 @@ using (var scope = app.Services.CreateScope()) {
     }
 }
 
-app.UseAppLocation();
 app.UseHttpsRedirection();
+app.UseAppLocation();
 app.UseStaticFiles();
 app.UseRouting();
-
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseOutputCacheConfig();
 app.UseSession();
 app.MapStaticAssets();
 app.MapRazorPages()

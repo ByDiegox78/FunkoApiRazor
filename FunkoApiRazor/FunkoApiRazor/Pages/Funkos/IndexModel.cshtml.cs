@@ -5,10 +5,16 @@ using FunkoApiV._2.Service;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace FunkoApiRazor.Pages.Funkos;
-
-public class IndexModel(IFunkoService service, ICategoriaService serviceCategoria, IProveedorService proveedorService, IAuthorizationService auth) : PageModel {
+[OutputCache(PolicyName = "funkos")]
+public class IndexModel(
+    IFunkoService service, 
+    ICategoriaService serviceCategoria, 
+    IProveedorService proveedorService, 
+    IOutputCacheStore cacheSalida,
+    IAuthorizationService auth) : PageModel {
     public PagedResult<FunkoResponseDto> Funkos { get; set; } = new();
     public IReadOnlyList<ProveedorResponseDto> ProveedorRequests { get; set; } = [];
     public PagedResult<CategoriaDto> CategoriaResponses { get; set; } = new();
@@ -28,6 +34,9 @@ public class IndexModel(IFunkoService service, ICategoriaService serviceCategori
             return Forbid();
         }
         var eliminado = await service.Delete(id);
+        if (eliminado.IsSuccess) {
+            await cacheSalida.EvictByTagAsync("funkos", default);
+        }
 
         if (eliminado.IsFailure) {
             TempData["Error"] = eliminado.Error.ToString();
