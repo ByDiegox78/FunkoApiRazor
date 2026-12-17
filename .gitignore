@@ -53,6 +53,9 @@ coveragereport/
 *.tmp
 *.bak
 
+.agent/
+.agents/
+
 
 # OpenCode (carpetas, configuraciones y archivos relacionados)
 .[Oo][Pp][Ee][Nn][Cc][Oo][Dd][Ee]*
