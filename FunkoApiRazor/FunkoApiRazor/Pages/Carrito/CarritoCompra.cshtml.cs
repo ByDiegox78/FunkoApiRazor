@@ -15,16 +15,15 @@ public class CarritoCompra(ICarritoService carrito, IFunkoService service) : Pag
     public async Task<IActionResult> OnPostAddLineaAsync(long id) {
         var item = await service.GetById(id);
         if (item.IsFailure) {
-            TempData["Error"] = item.Error.ToString();
-            return RedirectToPage("/Funkos/IndexModel");
-        }
-        var cantidadEnCarrito = carrito.GetCarritos().FirstOrDefault(l => l.funkoId == id)?.cantidad ?? 0;
-        if (cantidadEnCarrito >= item.Value.Stock) {
-            TempData["Error"] = $"No hay más stock disponible de {item.Value.Name} (máximo {item.Value.Stock}).";
+            TempData["Error"] = item.Error.Message;
             return RedirectToPage("/Funkos/IndexModel");
         }
         var linea = carrito.AddCarrito(item.Value);
-        TempData["Exito"] = $"{linea.name} se a añadido al carrito";
+        if (linea.IsFailure) {
+            TempData["Error"] = linea.Error.Message;
+            return RedirectToPage("/Funkos/IndexModel");
+        }   
+        TempData["Exito"] = $"{linea.Value.name} se a añadido al carrito";
         return RedirectToPage();
     }
 

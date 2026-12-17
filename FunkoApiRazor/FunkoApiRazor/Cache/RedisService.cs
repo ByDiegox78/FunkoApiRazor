@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 using FunkoApiMongo.Config;
 using FunkoApiV._2.Infrastructure.Interfaces;
@@ -8,7 +9,7 @@ namespace FunkoApiMongo.Cache;
 
 public class RedisService(IDistributedCache cache, IOptions<CacheConfig> option) : ICacheService, ISingletonService {
     private readonly CacheConfig _config = option.Value;
-    private readonly SemaphoreSlim _factory = new(1, 1);
+    private readonly ConcurrentDictionary<string, SemaphoreSlim> _locks = new(StringComparer.Ordinal);
     
     private readonly JsonSerializerOptions _jsonOptions = new() {
         PropertyNameCaseInsensitive = true
@@ -41,7 +42,8 @@ public class RedisService(IDistributedCache cache, IOptions<CacheConfig> option)
         var cached = await GetAsync<T>(cacheKey, token);
         if (cached is not null) return cached;
 
-        await _factory.WaitAsync(token);
+        var keyLock = _locks.GetOrAdd(cacheKey, static _ => new SemaphoreSlim(1, 1));
+        await keyLock.WaitAsync(token);
         try {
             cached = await GetAsync<T>(cacheKey, token);
             if (cached is not null) return cached;
@@ -51,7 +53,7 @@ public class RedisService(IDistributedCache cache, IOptions<CacheConfig> option)
                 await SetAsync(cacheKey, value, expiration, token);
             return value;
         } finally {
-            _factory.Release();
+            keyLock.Release();
         }
     }
 }

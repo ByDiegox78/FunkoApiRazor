@@ -122,8 +122,21 @@ public class FunkoService(
     public async Task<Result<bool, DomainError>> Delete(long id) {
         _log.LogInformation("Eliminando funko: {@Id}", id);
         var funko = await repo.GetByIdAsync(id);
-        await _storage.DeleteFileAsync(funko.Value.Imagen);
-        return await repo.DeleteAsync(id);
+        if (funko.IsFailure) {
+            return Result.Failure<bool, DomainError>(funko.Error);
+        }
+        var eliminado =  await repo.DeleteAsync(id);
+        if (eliminado.IsFailure) {
+            return eliminado;
+        }
+        if (!string.IsNullOrWhiteSpace(funko.Value.Imagen)
+            && funko.Value.Imagen.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase)
+            && !funko.Value.Imagen.EndsWith("/placeholder.png", StringComparison.OrdinalIgnoreCase)) {
+            var borrado = await _storage.DeleteFileAsync(funko.Value.Imagen);
+            if (borrado.IsFailure)
+                _log.LogWarning("No se pudo eliminar la imagen del funko {Id}: {Error}", id, borrado.Error.Message);
+        }
+        return eliminado;
     }
 
     public Task<Result<string, DomainError>> UploadImagen(IFormFile file) =>
@@ -159,5 +172,15 @@ public class FunkoService(
         }
 
         return actualizado.Map(f => f.ToDto());
+    }
+
+    public Task<Result<bool, DomainError>> DeleteImagen(string? imagen) {
+        if (string.IsNullOrWhiteSpace(imagen)
+            || !imagen.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase)
+            || imagen.EndsWith("/placeholder.png", StringComparison.OrdinalIgnoreCase)) {
+            return Task.FromResult(Result.Success<bool, DomainError>(true));
+        }
+
+        return _storage.DeleteFileAsync(imagen);
     }
 }

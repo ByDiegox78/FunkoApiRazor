@@ -21,6 +21,9 @@ public class IndexModel(
     [BindProperty(SupportsGet = true)]
     public FunkoFilterRequest Filter { get; set; } = new();
     public async Task OnGet() {
+        if (!User.IsInRole("ADMIN")) {
+            Filter = Filter with { IncludeDeleted = false };
+        }   
         Funkos = await service.GetAll(Filter);
         ProveedorRequests = await proveedorService.GetAll();
         CategoriaResponses = await serviceCategoria.GetAll(new CategoriaFilterRequest { Size = 100 });

@@ -54,4 +54,6 @@ public class CachedFunkoService(IFunkoService inner, ICacheService cache) : IFun
             await cache.RemoveAsync(ByIdKey(id));
         return result;
     }
+    public Task<Result<bool, DomainError>> DeleteImagen(string? imagen) =>
+        inner.DeleteImagen(imagen);
 }
