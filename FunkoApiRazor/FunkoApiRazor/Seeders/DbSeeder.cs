@@ -75,7 +75,7 @@ public static class DbSeeder {
                     Name = "Ulquiorra",
                     Precio = 00.01m,
                     Stock = 0,
-                    Imagen = "/uploads/funkos/Ulquiorra.png",
+                    Imagen = "/uploads/funkos/ulquiorra.png",
                     CategoriaId = "VQGCKyvzIM4",
                     ProveedorId = ProveedorSeedId,
                     CreatedAt = seedDate,

@@ -27,36 +27,36 @@ public class Crear(
         await CargarListasAsync();
     }
     
-    public async Task<IActionResult> OnPostAsync()
-    {
-        // DataAnnotations ya se ejecutaron solas al enlazar el modelo con [BindProperty].
+    public async Task<IActionResult> OnPostAsync() {
         var resultado = await validator.ValidateAsync(Funko);
         resultado.AddToModelState(ModelState, "Funko");
-
-        // Se decide si el formulario vale ANTES de convertirlo y de escribir en disco: un
-        // formulario inválido no se convierte ni guarda ficheros.
+        
         if (!ModelState.IsValid) {
             await CargarListasAsync();
             return Page();
         }
-        if (ArchivoImagen is { Length: > 0 }) {
+
+        string? imagenSubida = null;
+        if (ArchivoImagen is {Length: > 0}) {
             var subida = await service.UploadImagen(ArchivoImagen);
             if (subida.IsFailure) {
                 ModelState.AddModelError(nameof(ArchivoImagen), subida.Error.Message);
                 await CargarListasAsync();
                 return Page();
             }
-            Funko = Funko with { Imagen = subida.Value };
+            imagenSubida = subida.Value;
+            Funko = Funko with { Imagen = imagenSubida };
         }
-        var creado = await service.Add(Funko);
-
-        if (creado.IsFailure) {
-            ModelState.AddModelError(string.Empty, creado.Error.Message);
+        var creada = await service.Add(Funko);
+        if (creada.IsFailure) {
+            if (imagenSubida is not null)
+                await service.DeleteImagen(imagenSubida);
+            ModelState.AddModelError(string.Empty, creada.Error.Message);
             await CargarListasAsync();
             return Page();
         }
         await cacheSalida.EvictByTagAsync("funkos", default);
-        TempData["Exito"] = $"Funko \"{creado.Value.Name}\" creado correctamente";
+        TempData["Exito"] = $"Funko \"{creada.Value.Name}\" creado correctamente";
         return RedirectToPage("/Funkos/IndexModel");
     }
     private async Task CargarListasAsync() {

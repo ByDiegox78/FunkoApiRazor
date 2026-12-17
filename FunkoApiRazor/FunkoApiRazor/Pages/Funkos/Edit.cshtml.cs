@@ -48,18 +48,30 @@ public class Edit(
             await CargarListasAsync();
             return Page();
         }
-        var actualizado = await service.Update(id, Funko);
-
-        if (actualizado.IsFailure) {
-            TempData["Error"] = actualizado.Error.ToString();
-            return RedirectToPage("/Funkos/IndexModel");
-        }
+        var imagenAnterior = Funko.Imagen;
+        string? imagenSubida = null;
         if (ArchivoImagen is { Length: > 0 }) {
-            var img = await service.UpdateImagen(id, ArchivoImagen);
+            var img = await service.UploadImagen(ArchivoImagen);
             if (img.IsFailure) {
-                TempData["Error"] = img.Error.Message;
-                return RedirectToPage("/Funkos/IndexModel");
+                ModelState.AddModelError(nameof(ArchivoImagen), img.Error.Message);
+                await CargarListasAsync();
+                return Page();
             }
+            imagenSubida = img.Value;
+            Funko = Funko with { Imagen = imagenSubida };
+        }
+        var actualizado = await service.Update(id, Funko);
+        if (actualizado.IsFailure) {
+            if (imagenSubida is not null) {
+                await service.DeleteImagen(imagenSubida);
+                Funko = Funko with { Imagen = imagenAnterior };
+            }
+            ModelState.AddModelError(string.Empty, actualizado.Error.Message);
+            await CargarListasAsync();
+            return Page();
+        }
+        if (imagenSubida is not null) {
+            await service.DeleteImagen(imagenAnterior);
         }
         await cacheSalida.EvictByTagAsync("funkos", default);
         TempData["Exito"] = $"Producto \"{actualizado.Value.Name}\" actualizado correctamente";

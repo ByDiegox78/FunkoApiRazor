@@ -19,4 +19,5 @@ public interface IFunkoService {
     Task<Result<string, DomainError>> UploadImagen(IFormFile file);
 
     Task<Result<FunkoResponseDto, DomainError>> UpdateImagen(long id, IFormFile file);
+    Task<Result<bool, DomainError>> DeleteImagen(string? imagen);
 }
