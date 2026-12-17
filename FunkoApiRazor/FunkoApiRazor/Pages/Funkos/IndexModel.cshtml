@@ -99,11 +99,11 @@
                         @Localizador["Stock: {0}", f.Stock]
                     </span>
 
-                    @if (!string.IsNullOrEmpty(f.Imagen)) {
-                        <img src="@f.Imagen" alt="@f.Name" height="200" class="object-fit-contain rounded-3" />
-                    } else {
-                        <img src="/uploads/funkos/placeholder.png" alt="@f.Name" height="200" class="object-fit-contain rounded-3" />
-                    }
+                    <img src="@(string.IsNullOrEmpty(f.Imagen) ? "/uploads/funkos/placeholder.png" : f.Imagen)"
+                         onerror="this.onerror=null;this.src='/uploads/funkos/placeholder.png';"
+                         alt="@f.Name"
+                         height="200"
+                         class="object-fit-contain rounded-3" />
                 </div>
 
                 <div class="card-body d-flex flex-column p-4">

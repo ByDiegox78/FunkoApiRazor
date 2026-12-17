@@ -70,9 +70,9 @@ using (var scope = app.Services.CreateScope()) {
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
     await db.Database.MigrateAsync();
+    await DbSeeder.SeedAsync(db, dbMongo, logger);
 
     if (app.Environment.IsDevelopment()) {
-        await DbSeeder.SeedAsync(db, dbMongo, logger);
         await IdentitySeeder.SeedAsync(scope.ServiceProvider, logger);
     } else {
         await IdentitySeeder.EnsureProductionAdminAsync(
