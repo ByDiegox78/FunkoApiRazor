@@ -1,7 +1,6 @@
 using FluentAssertions;
 using FunkoApiV._2.Dto;
 using FunkoApiV._2.Error;
-using FunkoApiV._2.Infrastructure;
 using FunkoApiV._2.Models;
 using FunkoApiV._2.Repository;
 using Microsoft.EntityFrameworkCore;
@@ -97,16 +96,13 @@ public class FunkoRepositoryTests : PostgresBaseTest {
     }
 
     [Test]
-    public async Task EnsureSchemaAsync_creaIndicesYEsIdempotente() {
+    public async Task MigrateAsync_esIdempotenteYNoDejaMigracionesPendientes() {
         // Arrange & Act
-        await PostgresSchemaInitializer.EnsureSchemaAsync(Context);
-        await PostgresSchemaInitializer.EnsureSchemaAsync(Context);
+        await Context.Database.MigrateAsync();
+        var pendientes = await Context.Database.GetPendingMigrationsAsync();
 
         // Assert
-        var indexCount = await Context.Database.SqlQueryRaw<int>(
-                """SELECT COUNT(*)::int AS "Value" FROM pg_indexes WHERE indexname = 'IX_funko_Name_Trigram_Activos'""")
-            .SingleAsync();
-        indexCount.Should().Be(1);
+        pendientes.Should().BeEmpty();
     }
 
     [Test]

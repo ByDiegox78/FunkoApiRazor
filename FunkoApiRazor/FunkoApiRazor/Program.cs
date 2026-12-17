@@ -69,12 +69,7 @@ using (var scope = app.Services.CreateScope()) {
     var dbMongo = scope.ServiceProvider.GetRequiredService<AppDbContextMongoDb>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
-    if (app.Environment.IsDevelopment()) {
-        await db.Database.EnsureDeletedAsync();
-    }
-
-    await db.Database.EnsureCreatedAsync();
-    await PostgresSchemaInitializer.EnsureSchemaAsync(db);
+    await db.Database.MigrateAsync();
 
     if (app.Environment.IsDevelopment()) {
         await DbSeeder.SeedAsync(db, dbMongo, logger);

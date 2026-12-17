@@ -33,7 +33,7 @@ public abstract class PostgresBaseTest {
     public async Task SetUp() {
         Context.ChangeTracker.Clear();
         await Context.Database.ExecuteSqlRawAsync("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
-        await Context.Database.EnsureCreatedAsync();
+        await Context.Database.MigrateAsync();
         Context.Categorias.AddRange(
             new Categoria {
                 Id = "VQGCKyvzIM4",
